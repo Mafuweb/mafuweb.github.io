@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soda y Café La Ceiba · Demo</title>
+<meta name="claude:search" content="Página web demo de una soda y cafetería costarricense ficticia. Tiene menú digital por categorías (desayunos, casados, bocas, café, postres y frescos), plato del día, opciones por plato como escoger la carne o el fresco, y pedido para llevar o express por WhatsApp. Incluye horario automático, ubicación y reseñas de ejemplo, en un estilo claro con blanco, verde y café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141a16);--card:light-dark(#ffffff,#1d2520);--ink:light-dark(#22302a,#eef2ec);--soft:light-dark(#5f6d66,#a9b7ae);--green:light-dark(#2f6b4f,#7fc29c);--green2:light-dark(#e7f0ea,#22332a);--wood:light-dark(#8a5a3b,#e0b48e);--sun:#e7a740;--line:light-dark(#e4e8e2,#2d3a32);--btn:light-dark(#2f6b4f,#7fc29c);--btnink:light-dark(#fff,#10201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}img{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,6vw,46px)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:18px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:14px;padding:12px 22px;min-height:46px;font-weight:800;text-decoration:none;display:inline-grid;place-items:center}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green)}
+.demo{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-family:"DM Serif Display",serif;font-size:23px;color:var(--green);text-decoration:none}
+.nav{display:flex;gap:18px;margin-left:auto}.nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.cartbtn{display:flex;align-items:center;gap:8px;margin-left:8px}
+.badge{background:var(--sun);color:#2b1d07;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline grid;place-items:center;padding:0 6px}
+@media(max-width:720px){.nav{display:none}.cartbtn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="11" fill="#7fb894"/><circle cx="12" cy="17" r="7" fill="#5c9c76"/><circle cx="28" cy="17" r="7" fill="#5c9c76"/><rect x="18" y="20" width="4" height="15" rx="2" fill="#8a5a3b"/></svg>La Ceiba</a>
+    <nav class="nav"><a href="#menu">Menú</a><a href="#dia">Plato del día</a><a href="#horario">Horario</a></nav>
+    <button class="btn cartbtn" id="openCart">Mi pedido <span class="badge" id="badge">0</span></button>
+  </div>
+</header>
+
+<style>
+.hero{padding-block:34px 50px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,70px);color:var(--ink)}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:16px 0 24px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--green2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9c9c9c}.dot.on{background:#3aa35b}
+.hero .art{position:relative}
+.hero .art img{width:100%;aspect-ratio:4/4.3;object-fit:cover;border-radius:28px;display:block}
+.hero .art .chip{position:absolute;left:-14px;bottom:24px;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 14px 34px rgb(0 0 0 / .14);font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.hero .art .chip b{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;color:var(--wood)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1}.hero .art img{aspect-ratio:4/3}.hero .art .chip{left:12px}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Revisando horario…</span></div>
+      <h1>Comida tica de casa y <span>café recién chorreado</span></h1>
+      <p>Desayunos, casados y bocas como los de la abuela. Pedí para llevar o por express y te llega el pedido listo por WhatsApp.</p>
+      <div class="acts"><a class="btn" href="#menu">Ver el menú</a><a class="btn alt" href="#dia">Plato del día</a></div>
+      <p class="demo" style="margin-top:14px">Negocio ficticio: página demo de Mafu Web.</p>
+    </div>
+    <div class="art"><img src="soda-local.jpg" alt="Salón de la soda con plantas, mesas de mármol y sillas de madera" width="1600" height="1617"><div class="chip"><span>Café chorreado<br><b>₡1.000</b></span></div></div>
+  </div>
+</section>
+
+<style>
+.dia{background:var(--green);color:#f4f8f3;padding-block:46px}
+.dia .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+.dia img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px;display:block}
+.dia .kick{font-weight:800;font-size:14px;color:#ffd48a}
+.dia h2{color:#fff;margin:8px 0 10px}
+.dia p{color:#d6e7dc;margin:0 0 20px;max-width:30em}
+.dia .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dia .pr{font-family:"DM Serif Display",serif;font-size:40px;color:#ffd48a}
+.dia .btn{background:#fff;color:#1f4a36}
+.week{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.week span{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgb(255 255 255 / .12)}
+.week span.on{background:#ffd48a;color:#3a2a07}
+@media(max-width:760px){.dia .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="dia" id="dia">
+  <div class="wrap">
+    <img src="soda-platodia.jpg" alt="Arroz frito con trozos de pollo crujiente y rodajas de tomate" width="1373" height="876">
+    <div>
+      <div class="kick" id="diaKick">Plato del día</div>
+      <h2>Arroz frito con pollo crujiente</h2>
+      <p>Arroz salteado con huevo y verduras, trozos de pollo empanizado, ensalada y fresco natural incluido.</p>
+      <div class="row"><span class="pr">₡4.900</span><button class="btn" data-pick="dia">Pedir</button></div>
+      <p class="demo" style="color:#cfe3d6;margin-top:16px">Cada día un plato distinto: el negocio lo cambia en un minuto.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu{padding-block:56px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:62px;background:var(--bg);z-index:10;scrollbar-width:none;margin-top:18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:9px 16px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;min-height:44px;display:grid;place-items:center}
+.tabs a.on{background:var(--green);border-color:var(--green);color:#fff}
+.cat{margin-top:40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.cat .pic{position:relative;border-radius:24px;overflow:hidden}
+.cat .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.cat .pic h3{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;font-size:36px;color:#fff;background:linear-gradient(to top,rgb(15 25 20 / .78),transparent)}
+.items{display:grid;gap:4px}
+.it{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.it .tx{flex:1}
+.it b{font-size:17px}
+.it .d{color:var(--soft);font-size:14.5px;margin-top:2px}
+.it .opt{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:800;color:var(--green);background:var(--green2);border-radius:999px;padding:2px 9px}
+.it .p{font-weight:800;white-space:nowrap;color:var(--wood)}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--green2);color:var(--green);font-size:24px;font-weight:800;flex:none}
+@media(max-width:760px){.cat{grid-template-columns:minmax(0,1fr);gap:12px}.cat .pic img{aspect-ratio:16/9}}
+</style>
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Nuestro menú</h2>
+    <p class="demo" style="margin-top:8px">Platos y precios de ejemplo. Tocá + para agregar a tu pedido.</p>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="cats"></div>
+  </div>
+</section>
+
+<style>
+.info{background:var(--green2);padding-block:56px}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.hours{list-style:none;padding:0;margin:20px 0 0}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours li.today{font-weight:800;color:var(--green)}
+.hours li.today span:first-child::after{content:" · hoy"}
+.mapbox{background:var(--card);border-radius:22px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .txt{padding:16px 18px}
+.mapbox a{color:var(--green);font-weight:800}
+@media(max-width:720px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info" id="horario">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <p style="margin:10px 0 0;color:var(--soft)">Express en Heredia centro de lunes a sábado. Para llevar, pedí con 20 minutos de anticipación.</p>
+      <ul class="hours" id="hours"></ul>
+    </div>
+    <div>
+      <h2 style="margin-bottom:20px">Dónde estamos</h2>
+      <div class="mapbox">
+        <svg viewBox="0 0 400 190" aria-label="Mapa ilustrado de la ubicación">
+          <rect width="400" height="190" fill="#e3ece4"/>
+          <path d="M0 120 H400 M150 0 V190 M300 0 V190 M0 50 H400" stroke="#fff" stroke-width="14"/>
+          <rect x="166" y="64" width="118" height="42" rx="6" fill="#cfe0d3"/><rect x="18" y="64" width="116" height="42" rx="6" fill="#bfd8c4"/><circle cx="76" cy="85" r="14" fill="#8ec29f"/>
+          <circle cx="225" cy="120" r="22" fill="#2f6b4f"/><circle cx="225" cy="120" r="9" fill="#ffd48a"/>
+          <text x="225" y="160" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#2f6b4f">La Ceiba</text>
+          <text x="76" y="124" text-anchor="middle" font-family="Nunito" font-weight="700" font-size="11" fill="#2f6b4f">Parque</text>
+        </svg>
+        <div class="txt"><strong>Heredia centro, 200 m norte del parque central</strong> <span class="demo">(dirección de ejemplo)</span><br><a href="https://maps.google.com/?q=Parque+Central+de+Heredia" target="_blank" rel="noopener">Abrir en Google Maps →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.revs{padding-block:56px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:24px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.stars{color:var(--sun);letter-spacing:2px;font-size:18px}
+.rev p{margin:8px 0 12px}
+footer{background:var(--green);color:#e3efe6;padding-block:30px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;font-weight:800}
+</style>
+<section class="revs">
+  <div class="wrap">
+    <h2>Lo que dicen los clientes</h2>
+    <p class="demo" style="margin-top:8px">Reseñas de ejemplo para el demo: en la página real van las reseñas de Google del negocio.</p>
+    <div class="rgrid" id="revs"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div><strong style="font-family:'DM Serif Display',serif;font-size:22px;font-weight:400">Soda y Café La Ceiba</strong><br><span style="opacity:.8;font-size:13px">Negocio ficticio, creado para mostrar el trabajo de Mafu Web.</span></div>
+    <div>Página hecha por <a href="index.html">Mafu Web</a> · Páginas web para negocios</div>
+  </div>
+</footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgb(10 20 15 / .45);z-index:40;display:none}.shade.on{display:block}
+.sheet{position:fixed;z-index:50;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 20px 24px;transition:transform .25s ease;box-shadow:0 -10px 40px rgb(0 0 0 / .2)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--green2);font-size:22px}
+.sheet h3{font-size:30px;padding-right:50px}
+.grp{margin-top:16px}.grp .gt{font-weight:800;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{border:2px solid var(--line);background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.ch button.sel{border-color:var(--green);background:var(--green2);color:var(--green)}
+.ch small{font-weight:700;color:var(--wood)}
+.qty{display:flex;align-items:center;gap:10px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px;font-weight:800;line-height:1}
+.step span{width:26px;text-align:center;font-weight:800}
+.foot{display:flex;gap:10px;margin-top:20px;align-items:center}.foot .btn{flex:1}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.item .info2{flex:1}.item .o{font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);padding:20px 0}
+.fld{display:grid;gap:4px;margin-top:12px}.fld label{font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.seg button{border:2px solid var(--line);background:transparent;border-radius:12px;min-height:48px;font-weight:800}
+.seg button.sel{border-color:var(--green);background:var(--green2);color:var(--green)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+pre.msg{white-space:pre-wrap;background:var(--green2);padding:12px;border-radius:12px;font:14px/1.45 Nunito,sans-serif;margin:12px 0 0}
+</style>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="pickTitle"></h3>
+  <p class="demo" id="pickDesc" style="font-size:15px;margin:6px 0 0"></p>
+  <div id="groups"></div>
+  <div class="grp qty"><span class="gt" style="margin:0">Cantidad</span><div class="step"><button id="qm" aria-label="Menos">−</button><span id="qn">1</span><button id="qp" aria-label="Más">+</button></div></div>
+  <div class="foot"><button class="btn" id="addBtn">Agregar</button></div>
+</div>
+<div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="cartTitle">Mi pedido</h3>
+  <div id="items"></div>
+  <div id="orderForm">
+    <div class="total"><span>Total</span><span id="total">₡0</span></div>
+    <div class="seg" id="seg"><button data-mode="llevar" class="sel">Para llevar</button><button data-mode="express">Express</button></div>
+    <div class="fld"><label for="nm">Tu nombre</label><input id="nm" autocomplete="name"></div>
+    <div class="fld" id="horaF"><label for="hr">¿A qué hora pasás?</label><input id="hr" type="time"></div>
+    <div class="fld" id="dirF" hidden><label for="dir">Dirección para el express</label><textarea id="dir" rows="2" placeholder="Ej.: 100 m sur de la escuela, casa verde"></textarea></div>
+    <div class="fld"><label for="nt">Comentario (opcional)</label><textarea id="nt" rows="2" placeholder="Ej.: sin cebolla, con cubiertos"></textarea></div>
+    <div class="foot"><button class="btn" id="sendWa">Enviar pedido por WhatsApp</button></div>
+    <p class="demo">En el demo, WhatsApp se abre para que escojás a quién mandarlo. En la página real va directo al número del negocio.</p>
+    <pre class="msg" id="msgPrev" hidden></pre>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'₡'+n.toLocaleString('es-CR');
+const FRESCO=['Cas','Mora','Piña','Tamarindo','Fresa'];
+const M=[
+ {id:'des',name:'Desayunos',img:'soda-desayuno.jpg',items:[
+  {id:'tipico',n:'Desayuno típico',d:'Gallo pinto, huevo, natilla, maduro, queso frito y tortilla.',p:3800,g:[['Huevos',['Fritos','Revueltos','Picados']],['Bebida',['Café negro','Café con leche',['Fresco natural',500]]]]},
+  {id:'pinto',n:'Pinto sencillo',d:'Gallo pinto con huevo y tortilla.',p:2500,g:[['Huevos',['Fritos','Revueltos']]]},
+  {id:'panq',n:'Panqueques con frutas',d:'Tres panqueques, miel y fruta de temporada.',p:3200},
+  {id:'tostada',n:'Tostadas con natilla',d:'Pan casero tostado con natilla y mermelada.',p:1800}]},
+ {id:'cas',name:'Casados',img:'soda-casado.jpg',items:[
+  {id:'casado',n:'Casado',d:'Arroz, frijoles, maduro, ensalada y tortilla, con fresco natural.',p:4500,g:[['Carne',['Pollo en salsa','Carne mechada','Bistec encebollado',['Pescado empanizado',800],'Vegetariano']],['Fresco',FRESCO]]},
+  {id:'dia',n:'Plato del día: arroz frito con pollo crujiente',d:'Con ensalada y fresco natural incluido.',p:4900,g:[['Fresco',FRESCO]]},
+  {id:'olla',n:'Olla de carne (solo sábados)',d:'Con arroz aparte y tortilla.',p:4800}]},
+ {id:'boc',name:'Bocas y empanadas',img:'soda-empanadas.jpg',items:[
+  {id:'emp',n:'Empanada de maíz',d:'Recién hecha, con chilero o pico de gallo.',p:1200,g:[['Relleno',['Frijol molido','Queso','Pollo','Papa con chorizo']]]},
+  {id:'chif',n:'Chifrijo',d:'Arroz, frijoles, chicharrón, pico de gallo y tortillitas.',p:3900},
+  {id:'patac',n:'Patacones con frijolitos',d:'Seis patacones con frijoles molidos y queso.',p:2900}]},
+ {id:'caf',name:'Café',img:'soda-cafe.jpg',items:[
+  {id:'chorr',n:'Café chorreado',d:'Café tico de altura, hecho en chorreador.',p:1000},
+  {id:'cleche',n:'Café con leche',d:'Taza grande, leche espumada.',p:1300,g:[['Leche',['Entera','Deslactosada',['Almendra',300]]]]},
+  {id:'latte',n:'Latte',d:'Espresso doble con leche y arte en la espuma.',p:1800,g:[['Tamaño',['Normal',['Grande',400]]],['Leche',['Entera','Deslactosada',['Almendra',300]]]]},
+  {id:'frio',n:'Café frío',d:'Con hielo y un toque de canela.',p:1900}]},
+ {id:'pos',name:'Postres',img:'soda-postres.jpg',items:[
+  {id:'tres',n:'Tres leches',d:'Individual, con crema y frutas frescas.',p:1800},
+  {id:'arroz',n:'Arroz con leche',d:'Con canela, como el de la abuela.',p:1200},
+  {id:'flan',n:'Flan de coco',d:'Porción individual.',p:1500}]},
+ {id:'fre',name:'Frescos',img:'soda-frescos.jpg',items:[
+  {id:'fresco',n:'Fresco natural',d:'Vaso grande de fruta natural.',p:1000,g:[['Sabor',['Cas','Mora','Fresa','Piña','Tamarindo','Maracuyá']],['Preparado en',['Agua',['Leche',300]]]]},
+  {id:'batido',n:'Batido',d:'Fruta con leche o yogurt.',p:1800,g:[['Sabor',['Fresa','Banano','Mango','Papaya']]]}]}
+];
+const ALL={};M.forEach(c=>c.items.forEach(i=>ALL[i.id]=i));
+const opt=o=>Array.isArray(o)?{n:o[0],x:o[1]}:{n:o,x:0};
+
+$('tabs').innerHTML=M.map((c,i)=>`<a href="#c-${c.id}" class="${i?'':'on'}" data-tab="${c.id}">${c.name}</a>`).join('');
+$('cats').innerHTML=M.map(c=>`<div class="cat" id="c-${c.id}"><div class="pic"><img src="${c.img}" alt="${c.name}"><h3>${c.name}</h3></div><div class="items">${c.items.map(i=>`<div class="it"><div class="tx"><b>${i.n}</b><div class="d">${i.d}</div>${i.g?`<span class="opt">Escogé ${i.g.map(g=>g[0].toLowerCase()).join(' y ')}</span>`:''}</div><span class="p">${fmt(i.p)}</span><button class="add" data-pick="${i.id}" aria-label="Agregar ${i.n}">+</button></div>`).join('')}</div></div>`).join('');
+const R=[['María José','El casado con carne mechada es igualito al de mi casa. Y el express llegó rapidísimo.'],['Esteban','Pedí por WhatsApp desde la página y cuando llegué ya estaba listo. El café chorreado, lo máximo.'],['Daniela','Las empanadas de queso y el fresco de cas son mi desayuno favorito antes del trabajo.']];
+$('revs').innerHTML=R.map(r=>`<div class="rev"><div class="stars" aria-label="5 de 5">★★★★★</div><p>${r[1]}</p><b>${r[0]}</b></div>`).join('');
+
+// pestañas activas al hacer scroll
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===id));const a=document.querySelector(`[data-tab="${id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.cat').forEach(c=>io.observe(c));
+
+// horario
+const H=[['Domingo',[7,13]],['Lunes',[6.5,17]],['Martes',[6.5,17]],['Miércoles',[6.5,17]],['Jueves',[6.5,17]],['Viernes',[6.5,17]],['Sábado',[7,15]]];
+const hh=h=>{const m=h%1?':30':'';const H2=Math.floor(h);return (H2>12?H2-12:H2)+m+(H2>=12?' p.m.':' a.m.')};
+function hours(){
+  const d=new Date(),t=d.getDay(),now=d.getHours()+d.getMinutes()/60;
+  $('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===t?'today':''}"><span>${H[i][0]}</span><span>${hh(H[i][1][0])} – ${hh(H[i][1][1])}</span></li>`).join('');
+  const h=H[t][1],open=now>=h[0]&&now<h[1];
+  $('dot').classList.toggle('on',open);
+  let msg;if(open)msg='Abierto ahora · cierra a las '+hh(h[1]);else if(now<h[0])msg='Cerrado · abre hoy a las '+hh(h[0]);else msg='Cerrado · abre mañana a las '+hh(H[(t+1)%7][1][0]);
+  $('statusTxt').textContent=msg;
+}
+hours();setInterval(hours,60000);
+
+// pedido
+let cart=[];try{cart=JSON.parse(localStorage.getItem('ceiba-pedido')||'[]')}catch(e){}
+let mode='llevar';
+const save=()=>{try{localStorage.setItem('ceiba-pedido',JSON.stringify(cart))}catch(e){};$('badge').textContent=cart.reduce((a,i)=>a+i.q,0)};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+const open=id=>{$('shade').classList.add('on');$(id).classList.add('on')};
+const close=()=>{$('shade').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
+
+let cur,sel,qty;
+function price(){return cur.p+(cur.g||[]).reduce((a,g,k)=>a+opt(g[1][sel[k]]).x,0)}
+function pick(id){cur=ALL[id];sel=(cur.g||[]).map(()=>0);qty=1;$('pickTitle').textContent=cur.n;$('pickDesc').textContent=cur.d;renderPick();open('pick')}
+function renderPick(){
+  $('groups').innerHTML=(cur.g||[]).map((g,k)=>`<div class="grp"><div class="gt">${g[0]}</div><div class="ch">${g[1].map((o,j)=>{o=opt(o);return `<button data-g="${k}" data-o="${j}" class="${sel[k]===j?'sel':''}">${o.n}${o.x?` <small>+${fmt(o.x)}</small>`:''}</button>`}).join('')}</div></div>`).join('');
+  $('qn').textContent=qty;$('addBtn').textContent='Agregar · '+fmt(price()*qty);
+}
+function add(){
+  const o=(cur.g||[]).map((g,k)=>[g[0],opt(g[1][sel[k]]).n]);
+  const key=cur.id+JSON.stringify(o),ex=cart.find(i=>i.key===key),p=price();
+  if(ex)ex.q+=qty;else cart.push({key,n:cur.n,o,p,q:qty});
+  save();close();toast(cur.n+' agregado');
+}
+function renderCart(){
+  const total=cart.reduce((a,i)=>a+i.p*i.q,0);
+  $('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="item"><div class="info2"><strong>${i.n}</strong>${i.o.length?`<div class="o">${i.o.map(x=>x[1]).join(' · ')}</div>`:''}<div>${fmt(i.p*i.q)}</div></div><div class="step"><button data-cm="${k}" aria-label="Quitar uno">−</button><span>${i.q}</span><button data-cp="${k}" aria-label="Agregar uno">+</button></div></div>`).join(''):'<p class="empty">Tu pedido está vacío. Tocá + en cualquier plato del menú.</p>';
+  $('orderForm').hidden=!cart.length;$('total').textContent=fmt(total);$('msgPrev').hidden=true;
+}
+function message(){
+  const total=cart.reduce((a,i)=>a+i.p*i.q,0);
+  let m=`¡Hola, La Ceiba! Quiero hacer un pedido ${mode==='express'?'por express':'para llevar'}:\n\n`;
+  cart.forEach(i=>{m+=`• ${i.q} × ${i.n} — ${fmt(i.p*i.q)}\n`;if(i.o.length)m+='   '+i.o.map(x=>x[0]+': '+x[1]).join(', ')+'\n'});
+  m+=`\nTotal: ${fmt(total)}\n`;
+  const nm=$('nm').value.trim(),hr=$('hr').value,dir=$('dir').value.trim(),nt=$('nt').value.trim();
+  if(nm)m+='Nombre: '+nm+'\n';
+  if(mode==='llevar'&&hr)m+='Paso a recoger a las: '+hr+'\n';
+  if(mode==='express'&&dir)m+='Dirección: '+dir+'\n';
+  if(nt)m+='Comentario: '+nt+'\n';
+  return m;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,#shade');if(!b)return;const d=b.dataset;
+  if(b.id==='shade'||'close' in d)close();
+  else if(d.pick)pick(d.pick);
+  else if(d.g!==undefined){sel[+d.g]=+d.o;renderPick()}
+  else if(b.id==='qp'){qty++;renderPick()}
+  else if(b.id==='qm'){if(qty>1)qty--;renderPick()}
+  else if(b.id==='addBtn')add();
+  else if(b.id==='openCart'){renderCart();open('cart')}
+  else if(d.cp){cart[+d.cp].q++;save();renderCart()}
+  else if(d.cm){const i=cart[+d.cm];i.q--;if(!i.q)cart.splice(+d.cm,1);save();renderCart()}
+  else if(d.mode){mode=d.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x===b));$('horaF').hidden=mode!=='llevar';$('dirF').hidden=mode!=='express'}
+  else if(b.id==='sendWa'){const m=message();$('msgPrev').textContent=m;$('msgPrev').hidden=false;const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+save();
+}
+</script>
+</body>
+</html>
