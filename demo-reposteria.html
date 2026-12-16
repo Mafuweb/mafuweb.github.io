@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caja de Azúcar · Demo de repostería</title>
+<meta name="claude:search" content="Página web demo de una repostería ficticia que vende postres en caja: brigadeiros, brownies, alfajores, cake pops y trufas. El cliente escoge el tamaño de la caja y los sabores de cada postre, arma su lista y manda el pedido por WhatsApp. Incluye horario que se actualiza solo, ubicación y reseñas de ejemplo, en un estilo pastel rosado y café con detalles dorados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f5,#1f1514);--card:light-dark(#ffffff,#2b1e1c);--blush:light-dark(#f7dede,#4a2b2e);--blush2:light-dark(#fbeceb,#352325);--ink:light-dark(#3e2523,#f7e6e2);--soft:light-dark(#7a5a56,#c9aaa5);--cocoa:light-dark(#5a3431,#e9c7c1);--gold:light-dark(#b8893f,#e0b86a);--line:light-dark(#efd6d3,#4a3532);--btn:light-dark(#5a3431,#f2c9cb);--btnink:light-dark(#fff,#2b1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;color:var(--cocoa);font-weight:700}
+h2{font-size:clamp(32px,6vw,46px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:800}
+.btn.alt{background:transparent;color:var(--cocoa);border:2px solid var(--cocoa)}
+.demo{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--cocoa);text-decoration:none}
+.nav{display:flex;gap:18px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.cartbtn{display:flex;align-items:center;gap:8px;margin-left:8px}
+.badge{background:var(--gold);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline grid;place-items:center;padding:0 6px}
+@media(max-width:720px){.nav{display:none}.cartbtn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="14" width="30" height="20" rx="4" fill="#f2c9cb"/><rect x="5" y="14" width="30" height="6" rx="3" fill="#e7aeb2"/><path d="M20 14c-4-7-11-6-9-1 1 2 5 2 9 1zm0 0c4-7 11-6 9-1-1 2-5 2-9 1z" fill="#b8893f"/></svg>
+      Caja de Azúcar
+    </a>
+    <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#horario">Horario</a><a href="#resenas">Reseñas</a></nav>
+    <button class="btn cartbtn" id="openCart" aria-label="Abrir mi lista">Mi lista <span class="badge" id="badge">0</span></button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--blush);padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:16px 0 24px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9c9c9c}
+.dot.on{background:#3aa35b}
+.hero img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 18px 40px rgb(90 52 49 / .25)}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1}.hero img{aspect-ratio:1/1;object-fit:cover;object-position:50% 70%}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Revisando horario…</span></div>
+      <h1>Postres en caja, hechos a mano</h1>
+      <p>Brigadeiros, brownies, macarons y trufas. Escogé el tamaño de tu caja, elegí cada sabor y mandanos el pedido por WhatsApp.</p>
+      <div class="acts"><a class="btn" href="#catalogo" style="text-decoration:none;display:inline-grid;place-items:center">Ver catálogo</a><button class="btn alt" id="heroCart">Ver mi lista</button></div>
+      <p class="demo" style="margin-top:14px">Negocio ficticio: página demo de Mafu Web.</p>
+    </div>
+    <div class="art"><img src="portada.jpg" alt="Caja de trufas blancas y de chocolate junto a un café helado" width="1717" height="2146"></div>
+  </div>
+</section>
+
+<style>
+.cat{padding:56px 0}
+.cat .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cat .head p{margin:6px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{position:relative;aspect-ratio:5/4;background:var(--blush2);display:grid;place-items:center;overflow:hidden}
+.prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod .pic svg{width:86%;height:auto}
+.prod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(35 16 14 / .82),rgb(35 16 14 / .25) 38%,transparent 60%)}
+.prod .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:10px;padding:16px 18px}
+.prod h3{font-size:32px;color:#fff8f2;text-shadow:0 2px 10px rgb(0 0 0 / .35)}
+.prod .cap .p{color:#f0cf8a;font-weight:800;font-size:19px;white-space:nowrap;text-shadow:0 2px 10px rgb(0 0 0 / .35)}
+.prod .tag{position:absolute;top:14px;left:14px;z-index:1}
+.prod.noimg .pic::after{display:none}.prod.noimg h3,.prod.noimg .cap .p{color:var(--cocoa);text-shadow:none}.prod.noimg .pic svg{width:70%;margin-bottom:50px}
+@media(max-width:600px){.prod .pic{aspect-ratio:1/1}.prod h3{font-size:36px}}
+.prod .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .desc{color:var(--soft);font-size:15px;margin:0}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:17px}
+.price small{font-weight:600;color:var(--soft);font-size:13px;display:block}
+.tag{align-self:start;background:var(--blush);color:var(--cocoa);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+</style>
+<section class="cat" id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Nuestras cajas</h2><p>Precios en colones. En cada caja escogés los sabores que querés.</p></div>
+      <span class="demo">Productos y precios de ejemplo</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.info{background:var(--cocoa);color:light-dark(#fbeeec,#2b1513);padding:56px 0}
+.info h2{color:inherit}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.hours{list-style:none;padding:0;margin:20px 0 0}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.hours li.today{font-weight:800}
+.hours li.today span:first-child::after{content:" · hoy";color:var(--gold)}
+.mapbox{background:light-dark(#fbeeec,#2b1513);color:var(--ink);border-radius:22px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .txt{padding:16px 18px}
+.mapbox a{color:var(--cocoa);font-weight:800}
+@media(max-width:720px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info" id="horario">
+  <div class="wrap">
+    <div>
+      <h2>Horario</h2>
+      <p style="margin:10px 0 0;opacity:.85">Pedidos con un día de anticipación. Retiro en el local o envío a coordinar.</p>
+      <ul class="hours" id="hours"></ul>
+    </div>
+    <div>
+      <h2 style="margin-bottom:20px">Dónde estamos</h2>
+      <div class="mapbox">
+        <svg viewBox="0 0 400 190" aria-label="Mapa ilustrado de la ubicación">
+          <rect width="400" height="190" fill="#f3e4e1"/>
+          <path d="M0 120 H400 M150 0 V190 M300 0 V190 M0 50 H400" stroke="#fff" stroke-width="14"/>
+          <rect x="166" y="64" width="118" height="42" rx="6" fill="#e9d2cd"/><rect x="18" y="64" width="116" height="42" rx="6" fill="#dcebd8"/><rect x="316" y="134" width="70" height="44" rx="6" fill="#e9d2cd"/>
+          <circle cx="225" cy="120" r="22" fill="#5a3431"/><circle cx="225" cy="120" r="9" fill="#f2c9cb"/>
+          <text x="225" y="160" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#5a3431">Caja de Azúcar</text>
+        </svg>
+        <div class="txt">
+          <strong>Cartago centro, 100 m sur de la Basílica</strong> <span class="demo">(dirección de ejemplo)</span><br>
+          <a href="https://maps.google.com/?q=Basilica+de+los+Angeles+Cartago" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.revs{padding:56px 0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:24px}
+.rev{background:var(--blush2);border-radius:22px;padding:20px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.rev p{margin:8px 0 12px}
+.rev b{color:var(--cocoa)}
+</style>
+<section class="revs" id="resenas">
+  <div class="wrap">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <p class="demo" style="margin-top:8px">Reseñas de ejemplo para el demo: en la página real van las reseñas de Google del negocio.</p>
+    <div class="rgrid" id="revs"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blush);padding:32px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--cocoa);font-weight:800}
+</style>
+<footer>
+  <div class="wrap">
+    <div><strong style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cocoa)">Caja de Azúcar</strong><br><span class="demo">Negocio ficticio, creado para mostrar el trabajo de Mafu Web.</span></div>
+    <div>Página hecha por <a href="reposterias.html">Mafu Web</a> · Páginas web para negocios</div>
+  </div>
+</footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgb(30 15 14 / .45);z-index:40;display:none}
+.shade.on{display:block}
+.sheet{position:fixed;z-index:50;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 20px 24px;transition:transform .25s ease;box-shadow:0 -10px 40px rgb(0 0 0 / .2)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blush2);font-size:22px}
+.sheet h3{font-size:30px;padding-right:50px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sizes button{border:2px solid var(--line);background:transparent;border-radius:14px;padding:8px 14px;min-height:44px;font-weight:700}
+.sizes button.sel{border-color:var(--cocoa);background:var(--blush2)}
+.left{font-weight:800;margin:6px 0 10px;color:var(--cocoa)}
+.left.done{color:#3a8a52}
+.fl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fl .sw{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 rgb(0 0 0 / .15)}
+.fl .nm{flex:1;font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px;font-weight:800;line-height:1}
+.step button:disabled{opacity:.35;cursor:default}
+.step span{width:24px;text-align:center;font-weight:800}
+.sheet .foot{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.sheet .foot .btn{flex:1}
+.link{background:none;border:0;color:var(--cocoa);font-weight:800;text-decoration:underline;min-height:44px;padding:0 4px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.item .info2{flex:1}
+.item .fls{font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);padding:20px 0}
+.fld{display:grid;gap:4px;margin-top:12px}
+.fld label{font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--cocoa);color:light-dark(#fff,#2b1513);padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+pre.msg{white-space:pre-wrap;background:var(--blush2);padding:12px;border-radius:12px;font:14px/1.45 Nunito,sans-serif;margin:12px 0 0}
+</style>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="pickTitle"></h3>
+  <div class="sizes" id="sizes"></div>
+  <div class="left" id="left"></div>
+  <div id="flavors"></div>
+  <div class="foot"><button class="link" id="surprise">Sorprendeme</button><button class="btn" id="addBtn">Agregar</button></div>
+</div>
+<div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="cartTitle">Mi lista</h3>
+  <div id="items"></div>
+  <div id="orderForm">
+    <div class="total"><span>Total</span><span id="total">₡0</span></div>
+    <div class="fld"><label for="nm">Tu nombre</label><input id="nm" autocomplete="name"></div>
+    <div class="fld"><label for="dt">¿Para qué día?</label><input id="dt" type="date"></div>
+    <div class="fld"><label for="dl">Entrega</label><select id="dl"><option>Retiro en el local</option><option>Envío (a coordinar)</option></select></div>
+    <div class="fld"><label for="nt">Comentario (opcional)</label><textarea id="nt" rows="2" placeholder="Ej.: es para regalo, con tarjeta"></textarea></div>
+    <div class="foot"><button class="btn" id="sendWa">Enviar pedido por WhatsApp</button></div>
+    <p class="demo">En el demo, WhatsApp se abre para que escojás a quién mandarlo. En la página real va directo al número del negocio.</p>
+    <pre class="msg" id="msgPrev" hidden></pre>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'₡'+n.toLocaleString('es-CR');
+const C={trad:'#5b3a29',coco:'#f3ece2',pist:'#a9c27a',oreo:'#2e2a2b',fresa:'#f29aa8',mara:'#f3c34a',cafe:'#8a5a3c',churro:'#c98f54',nut:'#6b4226',ddl:'#c98a4b',choc:'#4b2b22',vain:'#f6e7c8',red:'#b23a48',ave:'#9a6a43',fram:'#d94f70',amar:'#3a221c'};
+const P=[
+ {id:'brig',name:'Brigadeiros',desc:'Bolitas de chocolate brasileñas, suaves y cremosas, cubiertas a mano.',tag:'Más pedido',img:'brigadeiros.jpg',sizes:[[4,3500],[6,5000],[12,9500]],fl:[['Tradicional','trad'],['Beso de coco','coco'],['Pistacho','pist'],['Oreo','oreo'],['Fresa','fresa'],['Maracuyá','mara'],['Café','cafe'],['Churro','churro']],unit:'brigadeiros'},
+ {id:'brow',name:'Brownies',desc:'Húmedos por dentro y con costra crujiente, rellenos de crema o dulce de leche.',sizes:[[4,4500],[9,9000]],fl:[['Clásico','choc'],['Nutella','nut'],['Dulce de leche','ddl'],['Pistacho','pist']],unit:'brownies',shape:'sq',img:'brownies.jpg'},
+ {id:'mac',name:'Macarons',desc:'Galletas francesas de almendra, crujientes por fuera y suaves por dentro, con relleno cremoso.',sizes:[[6,6000],[12,11000]],fl:[['Frambuesa','fram'],['Pistacho','pist'],['Chocolate','choc'],['Vainilla','vain'],['Café','cafe'],['Caramelo salado','ddl']],unit:'macarons',img:'macarons.jpg'},
+ {id:'pop',name:'Cake pops',desc:'Bizcocho en paleta, bañado y decorado. Ideales para regalar.',sizes:[[6,5500],[12,10000]],fl:[['Vainilla','vain'],['Chocolate','choc'],['Red velvet','red']],unit:'cake pops',shape:'pop',img:'cakepops.jpg'},
+ {id:'tru',name:'Trufas finas',desc:'Ganache de chocolate semiamargo con distintos centros.',tag:'Para regalo',img:'trufas.jpg',sizes:[[9,7000],[16,12000]],fl:[['Chocolate amargo','amar'],['Avellana','ave'],['Frambuesa','fram'],['Café','cafe']],unit:'trufas'},
+ {id:'mix',name:'Caja regalo mixta',desc:'Surtido de la casa con más de 30 postres pequeños, en caja dorada para regalar.',tag:'Navidad',img:'regalo.jpg',sizes:[[1,18000]],fl:[],unit:'caja',fixed:['trad','coco','pist','fresa','trad','oreo','choc','nut','ddl','coco']}
+];
+const R=[['Andrea M.','Pedí la caja de 12 brigadeiros para un cumpleaños y no quedó ni uno. El de pistacho es lo máximo.'],['Diego R.','Me encantó poder escoger cada sabor. Llegó todo bien empacado y a tiempo.'],['Sofía V.','La caja de trufas fue el regalo perfecto. Se ve elegante y sabe todavía mejor.']];
+
+function balls(cols,shape,w=280,h=170){
+  const n=cols.length,cs=n<=4?n:n<=6?3:n<=9?3:4,rs=Math.ceil(n/cs);
+  const bw=w-40,bh=h-46,cw=bw/cs,ch=bh/rs,r=Math.min(cw,ch)*0.36;
+  let s=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="14" y="26" width="${w-28}" height="${h-34}" rx="16" fill="#e7aeb2"/><rect x="20" y="32" width="${w-40}" height="${h-46}" rx="12" fill="#fff6f2"/>`;
+  cols.forEach((c,i)=>{const x=20+cw*(i%cs)+cw/2,y=32+ch*Math.floor(i/cs)+ch/2,col=C[c]||c;
+    if(shape==='sq')s+=`<rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}" rx="5" fill="${col}"/><rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*.5}" rx="4" fill="#000" opacity=".12"/>`;
+    else if(shape==='alf')s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.9}" fill="#f1dcb8"/><ellipse cx="${x}" cy="${y}" rx="${r*.78}" ry="${r*.7}" fill="${col}"/>`;
+    else if(shape==='pop')s+=`<rect x="${x-2}" y="${y}" width="4" height="${r*1.6}" fill="#f6efe6"/><circle cx="${x}" cy="${y-r*.25}" r="${r*.85}" fill="${col}"/><circle cx="${x-r*.3}" cy="${y-r*.5}" r="${r*.18}" fill="#fff" opacity=".5"/>`;
+    else{s+=`<circle cx="${x}" cy="${y+r*.15}" r="${r*1.08}" fill="#f4e0d6"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;for(let k=0;k<5;k++){const a=k*1.3+i,d=r*.55;s+=`<rect x="${x+Math.cos(a)*d-2.5}" y="${y+Math.sin(a)*d-1}" width="5" height="2" rx="1" fill="${['#fff','#f29aa8','#b8893f'][k%3]}" transform="rotate(${k*40} ${x+Math.cos(a)*d} ${y+Math.sin(a)*d})"/>`}}
+  });
+  return s+`<path d="M${w/2} 26c-10-20-34-18-28-3 3 6 16 6 28 3zm0 0c10-20 34-18 28-3-3 6-16 6-28 3z" fill="#b8893f"/></svg>`;
+}
+const sample=p=>p.fixed||Array.from({length:p.sizes[0][0]},(_,i)=>p.fl[i%p.fl.length][1]);
+
+$('grid').innerHTML=P.map(p=>`<article class="prod${p.img?'':' noimg'}"><div class="pic">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:balls(sample(p),p.id==='mix'?null:p.shape)}${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="cap"><h3>${p.name}</h3><span class="p">${p.sizes.length>1?'desde ':''}${fmt(p.sizes[0][1])}</span></div></div><div class="body"><p class="desc">${p.desc}</p><div class="row"><div class="price"><small>${p.fixed?'Caja surtida grande':'Cajas de '+p.sizes.map(s=>s[0]).join(', ')+' unidades'}</small></div><button class="btn" data-pick="${p.id}">${p.fixed?'Agregar':'Escoger'}</button></div></div></article>`).join('');
+$('revs').innerHTML=R.map(r=>`<div class="rev"><div class="stars" aria-label="5 de 5">★★★★★</div><p>${r[1]}</p><b>${r[0]}</b></div>`).join('');
+
+// Horario
+const H=[['Domingo',[10,15]],['Lunes',null],['Martes',[10,19]],['Miércoles',[10,19]],['Jueves',[10,19]],['Viernes',[10,19]],['Sábado',[10,18]]];
+const hh=h=>(h>12?h-12:h)+(h>=12?' p.m.':' a.m.');
+function hours(){
+  const d=new Date(),t=d.getDay(),now=d.getHours()+d.getMinutes()/60,order=[1,2,3,4,5,6,0];
+  $('hours').innerHTML=order.map(i=>`<li class="${i===t?'today':''}"><span>${H[i][0]}</span><span>${H[i][1]?hh(H[i][1][0])+' – '+hh(H[i][1][1]):'Cerrado'}</span></li>`).join('');
+  const h=H[t][1],open=h&&now>=h[0]&&now<h[1];
+  $('dot').classList.toggle('on',!!open);
+  let msg;
+  if(open)msg='Abierto ahora · cierra a las '+hh(h[1]);
+  else{let k=1;while(k<8&&!H[(t+k)%7][1])k++;const nx=(h&&now<h[0])?['hoy',h]:[k===1?'mañana':H[(t+k)%7][0].toLowerCase(),H[(t+k)%7][1]];msg='Cerrado · abre '+nx[0]+' a las '+hh(nx[1][0]);}
+  $('statusTxt').textContent=msg;
+}
+hours();setInterval(hours,60000);
+
+// Lista
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('cda-lista')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('cda-lista',JSON.stringify(cart))}catch(e){};$('badge').textContent=cart.reduce((a,i)=>a+i.q,0)};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+function open(id){$('shade').classList.add('on');$(id).classList.add('on')}
+function close(){$('shade').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
+
+let cur,size,counts;
+function pick(id){
+  const p=P.find(x=>x.id===id);
+  if(p.fixed){add(p,p.sizes[0],{});return}
+  cur=p;size=p.sizes[0];counts={};
+  $('pickTitle').textContent=p.name;
+  renderPick();open('pick');
+}
+function renderPick(){
+  const used=Object.values(counts).reduce((a,b)=>a+b,0),left=size[0]-used;
+  $('sizes').innerHTML=cur.sizes.map((s,i)=>`<button data-size="${i}" class="${s===size?'sel':''}">Caja de ${s[0]} · ${fmt(s[1])}</button>`).join('');
+  $('left').textContent=left?`Escogé ${left} ${left===1?cur.unit.replace(/s$/,''):cur.unit} más`:'¡Caja completa!';
+  $('left').classList.toggle('done',!left);
+  $('flavors').innerHTML=cur.fl.map(([n,c])=>`<div class="fl"><span class="sw" style="background:${C[c]}"></span><span class="nm">${n}</span><div class="step"><button data-m="${n}" aria-label="Quitar ${n}" ${counts[n]?'':'disabled'}>−</button><span>${counts[n]||0}</span><button data-p="${n}" aria-label="Agregar ${n}" ${left?'':'disabled'}>+</button></div></div>`).join('');
+  $('addBtn').disabled=!!left;$('addBtn').style.opacity=left?.45:1;
+  $('addBtn').textContent=left?'Faltan '+left:'Agregar · '+fmt(size[1]);
+}
+function add(p,s,fl){
+  const key=p.id+s[0]+JSON.stringify(fl),ex=cart.find(i=>i.key===key);
+  if(ex)ex.q++;else cart.push({key,id:p.id,name:p.name,n:s[0],price:s[1],fl,q:1});
+  save();close();toast(p.name+' agregado a tu lista');
+}
+function renderCart(){
+  const total=cart.reduce((a,i)=>a+i.price*i.q,0);
+  $('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="item"><div class="info2"><strong>${i.name}${i.id==='mix'?'':' · caja de '+i.n}</strong><div class="fls">${Object.entries(i.fl).map(([f,n])=>n+' '+f).join(', ')||'Surtido de la casa'}</div><div>${fmt(i.price*i.q)}</div></div><div class="step"><button data-cm="${k}" aria-label="Quitar uno">−</button><span>${i.q}</span><button data-cp="${k}" aria-label="Agregar uno">+</button></div></div>`).join(''):'<p class="empty">Tu lista está vacía. Escogé una caja del catálogo.</p>';
+  $('orderForm').hidden=!cart.length;$('total').textContent=fmt(total);$('msgPrev').hidden=true;
+}
+function message(){
+  const total=cart.reduce((a,i)=>a+i.price*i.q,0);
+  let m='¡Hola, Caja de Azúcar! Quiero hacer este pedido:\n\n';
+  cart.forEach(i=>{m+=`• ${i.q} × ${i.name}${i.id==='mix'?'':' (caja de '+i.n+')'} — ${fmt(i.price*i.q)}\n`;const f=Object.entries(i.fl);if(f.length)m+='   Sabores: '+f.map(([a,b])=>b+' '+a).join(', ')+'\n'});
+  m+=`\nTotal: ${fmt(total)}\n`;
+  const nm=$('nm').value.trim(),dt=$('dt').value,nt=$('nt').value.trim();
+  if(nm)m+='Nombre: '+nm+'\n';
+  if(dt){const [y,mo,d]=dt.split('-');m+='Para el: '+new Date(y,mo-1,d).toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'})+'\n'}
+  m+='Entrega: '+$('dl').value+'\n';
+  if(nt)m+='Comentario: '+nt+'\n';
+  return m;
+}
+
+const tm=new Date();tm.setDate(tm.getDate()+1);
+$('dt').min=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,#shade');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='shade'||'close' in d)close();
+  else if(d.pick)pick(d.pick);
+  else if(d.size){size=cur.sizes[+d.size];let u=0;for(const k in counts){if(u+counts[k]>size[0])counts[k]=Math.max(0,size[0]-u);u+=counts[k]}renderPick()}
+  else if(d.p){counts[d.p]=(counts[d.p]||0)+1;renderPick()}
+  else if(d.m){counts[d.m]--;if(!counts[d.m])delete counts[d.m];renderPick()}
+  else if(b.id==='surprise'){counts={};for(let i=0;i<size[0];i++){const n=cur.fl[i%cur.fl.length][0];counts[n]=(counts[n]||0)+1}renderPick()}
+  else if(b.id==='addBtn'){const o={};cur.fl.forEach(([n])=>{if(counts[n])o[n]=counts[n]});add(cur,size,o)}
+  else if(b.id==='openCart'||b.id==='heroCart'){renderCart();open('cart')}
+  else if(d.cp){cart[+d.cp].q++;save();renderCart()}
+  else if(d.cm){const i=cart[+d.cm];i.q--;if(!i.q)cart.splice(+d.cm,1);save();renderCart()}
+  else if(b.id==='sendWa'){const m=message();$('msgPrev').textContent=m;$('msgPrev').hidden=false;const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+save();
+}
+</script>
+</body>
+</html>

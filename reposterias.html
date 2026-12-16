@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mafu Web · Páginas para reposterías</title>
+<meta name="claude:search" content="Página de venta de Mafu Web para reposterías y emprendimientos de postres. Presenta un demo de una repostería ficticia en celulares dibujados, explica lo que incluye la página (catálogo con fotos, escoger sabores, pedido por WhatsApp, horario), un código QR para probarlo y los pasos para hacer la página de tu negocio. Estilo cálido en café, crema y rosado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf7,#1c1312);--ink:light-dark(#2e1c1a,#f6e8e4);--soft:light-dark(#6f5450,#c8aba6);--deep:#3b2321;--rose:light-dark(#f6dcdc,#3d2628);--rose2:light-dark(#fbeeed,#2a1c1c);--gold:light-dark(#b07d32,#e2b86a);--line:light-dark(#ecd8d4,#4a3532);--btn:light-dark(#3b2321,#f2c9cb);--btnink:light-dark(#fff,#2b1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05}
+h2{font:900 clamp(32px,6vw,48px)/1.05 Nunito,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 26px;border-radius:14px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:17px}
+.btn.main{background:var(--btn);color:var(--btnink)}
+.btn.line{border-color:currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.brand{font:400 19px/1 Montserrat,sans-serif;letter-spacing:.22em;text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand b{color:var(--gold);font-weight:400}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--btn);color:var(--btnink);display:grid;place-items:center;font-style:normal;font-size:17px}
+.top .btn{min-height:44px;padding:0 16px;font-size:15px}
+</style>
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="Mafu Web"><svg viewBox="8 4 84 72" width="34" height="29" aria-hidden="true"><polygon points="10,6 25,6 55,47 47,59" fill="currentColor" opacity=".55"/><rect x="10" y="6" width="14.5" height="68" fill="currentColor"/><polygon points="34.5,74 50,74 90,6 74.5,6" fill="currentColor" opacity=".8"/><rect x="75.5" y="6" width="14.5" height="68" fill="currentColor"/></svg><span>MAFU<b>WEB</b></span></a>
+  <a class="btn line" href="demo-reposteria.html">Ver el demo</a>
+</header>
+
+<style>
+.hero{padding-block:30px 60px}
+.hero h1{font:900 clamp(44px,9vw,84px)/.98 Nunito,sans-serif;letter-spacing:-.035em;max-width:11em}
+.hero h1 em{font:italic 700 1.06em/1 "Cormorant Garamond",serif;letter-spacing:0}
+.hero p.lead{font-size:clamp(18px,2.4vw,22px);color:var(--soft);max-width:34em;margin:22px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.note{color:var(--soft);font-size:15px;margin-top:22px}
+</style>
+<section class="wrap hero">
+  <h1>Tu repostería en línea, con pedidos que llegan <em>listos.</em></h1>
+  <p class="lead">Hacemos la página de tu negocio con un catálogo de fotos grandes. Tus clientes escogen la caja y cada sabor, y el pedido te llega completo por WhatsApp.</p>
+  <div class="acts">
+    <a class="btn main" href="demo-reposteria.html">Ver el demo</a>
+    <a class="btn line" href="#tuyo">Quiero una para mi negocio</a>
+  </div>
+  <p class="note">Caja de Azúcar es una repostería ficticia que creamos para que probés todo.</p>
+</section>
+
+<style>
+.phones{background:var(--deep);color:#f7e6e2;padding:56px 0 64px;overflow:hidden}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:end;max-width:980px;margin:0 auto}
+.ph{margin:0;text-align:center}
+.ph .frame{background:#120a09;border-radius:38px;padding:10px;box-shadow:0 30px 60px rgb(0 0 0 / .4),inset 0 0 0 2px #4b3532}
+.ph img{display:block;width:100%;height:auto;border-radius:29px}
+.ph figcaption{margin-top:16px;font-weight:700;font-size:15px;color:#e9cfc9}
+.ph:nth-child(2){transform:translateY(-26px)}
+@media(max-width:700px){.prow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px 20px 4px;margin:0 -20px}.ph{flex:0 0 72%;scroll-snap-align:center}.ph:nth-child(2){transform:none}}
+.swipe{display:none;text-align:center;font-size:14px;color:#c9aaa4;margin-top:14px}
+@media(max-width:700px){.swipe{display:block}}
+</style>
+<section class="phones">
+  <div class="wrap">
+    <div class="prow">
+      <figure class="ph"><div class="frame"><img src="cel1.jpg" alt="Portada del demo en un celular" width="600" height="1298"></div><figcaption>La portada, con horario en vivo</figcaption></figure>
+      <figure class="ph"><div class="frame"><img src="cel2.jpg" alt="Catálogo del demo con fotos grandes" width="600" height="1298"></div><figcaption>El catálogo con fotos grandes</figcaption></figure>
+      <figure class="ph"><div class="frame"><img src="cel3.jpg" alt="Pantalla para escoger los sabores de una caja" width="600" height="1298"></div><figcaption>Escoger cada sabor de la caja</figcaption></figure>
+    </div>
+    <p class="swipe">Deslizá para ver más →</p>
+  </div>
+</section>
+
+<style>
+.feat{padding:72px 0}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.feat p.sub{color:var(--soft);margin:16px 0 0;font-size:18px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .ic{width:42px;height:42px;border-radius:12px;background:var(--rose);display:grid;place-items:center;color:var(--deep)}
+.list .ic svg{width:22px;height:22px}
+.list b{display:block;font-size:18px}
+.list span{color:var(--soft);font-size:16px}
+@media(max-width:760px){.feat .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section class="feat">
+  <div class="wrap">
+    <div>
+      <h2>Una página que abre el antojo</h2>
+      <p class="sub">Quien te encuentra en Instagram o Google ve tus postres, escoge y te escribe con el pedido ya armado. Vos solo confirmás.</p>
+    </div>
+    <ul class="list">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><div><b>Catálogo con fotos grandes</b><span>Cada producto con su foto, precio y descripción, ordenado como en una vitrina.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M12 5v14"/></svg></span><div><b>El cliente escoge cada sabor</b><span>Caja de 4, 6 o 12, y cuántos de cada sabor. Sin mensajes de ida y vuelta.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></span><div><b>Pedidos por WhatsApp</b><span>Te llega un mensaje con cajas, sabores, total, nombre, fecha y si es retiro o envío.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horario que se actualiza solo</b><span>Dice si estás abierto o cuándo abrís, además de la ubicación y tus reseñas.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Hecha para el celular</b><span>Se abre al instante desde el link de tu Instagram, sin descargar nada.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.qr{padding-bottom:72px}
+.qr .box{background:var(--rose);border-radius:28px;padding:40px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center;max-width:860px;margin:0 auto}
+.qr .code{background:#fff;padding:16px;border-radius:20px;width:200px}
+.qr .code svg{display:block;width:100%;height:auto}
+.qr h3{font:900 clamp(26px,4vw,34px)/1.1 Nunito,sans-serif}
+.qr p{color:var(--soft);margin:10px 0 0}
+@media(max-width:620px){.qr .box{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}}
+</style>
+<section class="wrap qr">
+  <div class="box">
+    <div class="code" aria-label="Código QR del demo"><svg version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path fill="#2e1c1a" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM11,1H12V2H11zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM18,1H19V2H18zM19,1H20V2H19zM22,1H23V2H22zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM12,2H13V3H12zM13,2H14V3H13zM17,2H18V3H17zM18,2H19V3H18zM20,2H21V3H20zM23,2H24V3H23zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM14,3H15V4H14zM16,3H17V4H16zM21,3H22V4H21zM22,3H23V4H22zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM13,4H14V5H13zM15,4H16V5H15zM18,4H19V5H18zM19,4H20V5H19zM21,4H22V5H21zM24,4H25V5H24zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM11,5H12V6H11zM15,5H16V6H15zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM17,6H18V7H17zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM25,6H26V7H25zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM13,8H14V9H13zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM22,8H23V9H22zM24,8H25V9H24zM25,8H26V9H25zM1,9H2V10H1zM5,9H6V10H5zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM11,9H12V10H11zM13,9H14V10H13zM15,9H16V10H15zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM33,9H34V10H33zM1,10H2V11H1zM3,10H4V11H3zM6,10H7V11H6zM8,10H9V11H8zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM19,10H20V11H19zM22,10H23V11H22zM24,10H25V11H24zM26,10H27V11H26zM30,10H31V11H30zM31,10H32V11H31zM1,11H2V12H1zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM13,11H14V12H13zM16,11H17V12H16zM18,11H19V12H18zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM30,11H31V12H30zM32,11H33V12H32zM1,12H2V13H1zM4,12H5V13H4zM5,12H6V13H5zM10,12H11V13H10zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM27,12H28V13H27zM32,12H33V13H32zM1,13H2V14H1zM2,13H3V14H2zM5,13H6V14H5zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM19,13H20V14H19zM21,13H22V14H21zM27,13H28V14H27zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM33,13H34V14H33zM4,14H5V15H4zM5,14H6V15H5zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM20,14H21V15H20zM24,14H25V15H24zM26,14H27V15H26zM28,14H29V15H28zM31,14H32V15H31zM3,15H4V16H3zM5,15H6V16H5zM7,15H8V16H7zM12,15H13V16H12zM13,15H14V16H13zM15,15H16V16H15zM17,15H18V16H17zM19,15H20V16H19zM20,15H21V16H20zM23,15H24V16H23zM24,15H25V16H24zM26,15H27V16H26zM27,15H28V16H27zM29,15H30V16H29zM30,15H31V16H30zM32,15H33V16H32zM1,16H2V17H1zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM12,16H13V17H12zM13,16H14V17H13zM18,16H19V17H18zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM3,17H4V18H3zM4,17H5V18H4zM6,17H7V18H6zM7,17H8V18H7zM8,17H9V18H8zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM13,17H14V18H13zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM22,17H23V18H22zM24,17H25V18H24zM27,17H28V18H27zM29,17H30V18H29zM32,17H33V18H32zM1,18H2V19H1zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM22,18H23V19H22zM24,18H25V19H24zM26,18H27V19H26zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM2,19H3V20H2zM4,19H5V20H4zM5,19H6V20H5zM7,19H8V20H7zM10,19H11V20H10zM16,19H17V20H16zM17,19H18V20H17zM19,19H20V20H19zM24,19H25V20H24zM27,19H28V20H27zM28,19H29V20H28zM30,19H31V20H30zM32,19H33V20H32zM3,20H4V21H3zM5,20H6V21H5zM9,20H10V21H9zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM16,20H17V21H16zM21,20H22V21H21zM23,20H24V21H23zM25,20H26V21H25zM26,20H27V21H26zM28,20H29V21H28zM33,20H34V21H33zM1,21H2V22H1zM2,21H3V22H2zM3,21H4V22H3zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM11,21H12V22H11zM13,21H14V22H13zM17,21H18V22H17zM20,21H21V22H20zM23,21H24V22H23zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM8,22H9V23H8zM9,22H10V23H9zM12,22H13V23H12zM13,22H14V23H13zM15,22H16V23H15zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM28,22H29V23H28zM30,22H31V23H30zM32,22H33V23H32zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM11,23H12V24H11zM13,23H14V24H13zM16,23H17V24H16zM18,23H19V24H18zM21,23H22V24H21zM24,23H25V24H24zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM29,23H30V24H29zM31,23H32V24H31zM32,23H33V24H32zM3,24H4V25H3zM8,24H9V25H8zM12,24H13V25H12zM13,24H14V25H13zM15,24H16V25H15zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM22,24H23V25H22zM23,24H24V25H23zM25,24H26V25H25zM26,24H27V25H26zM29,24H30V25H29zM33,24H34V25H33zM1,25H2V26H1zM2,25H3V26H2zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM14,25H15V26H14zM15,25H16V26H15zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM11,27H12V28H11zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM18,27H19V28H18zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM32,27H33V28H32zM1,28H2V29H1zM7,28H8V29H7zM18,28H19V29H18zM19,28H20V29H19zM22,28H23V29H22zM25,28H26V29H25zM29,28H30V29H29zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM14,29H15V30H14zM16,29H17V30H16zM19,29H20V30H19zM21,29H22V30H21zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM10,30H11V31H10zM13,30H14V31H13zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM20,30H21V31H20zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM31,30H32V31H31zM32,30H33V31H32zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM11,31H12V32H11zM14,31H15V32H14zM17,31H18V32H17zM19,31H20V32H19zM20,31H21V32H20zM24,31H25V32H24zM27,31H28V32H27zM28,31H29V32H28zM29,31H30V32H29zM31,31H32V32H31zM1,32H2V33H1zM7,32H8V33H7zM12,32H13V33H12zM15,32H16V33H15zM18,32H19V33H18zM19,32H20V33H19zM20,32H21V33H20zM21,32H22V33H21zM22,32H23V33H22zM24,32H25V33H24zM25,32H26V33H25zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM10,33H11V34H10zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM18,33H19V34H18zM19,33H20V34H19zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM25,33H26V34H25zM27,33H28V34H27zM30,33H31V34H30zM33,33H34V34H33z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <div><h3>Probalo en tu celular</h3><p>Escaneá el código y armá una caja como lo haría tu cliente. Sirve también para imprimirlo en el mostrador o en las cajas de tus pedidos.</p></div>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--rose2);padding:72px 0}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.step{background:var(--bg);border-radius:22px;padding:26px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:16px}
+.step h3{font:800 21px/1.2 Nunito,sans-serif}
+.step p{color:var(--soft);margin:8px 0 0;font-size:16px}
+@media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="steps">
+  <div class="wrap">
+    <h2>Cómo lo hacemos</h2>
+    <div class="sgrid">
+      <div class="step"><div class="n">1</div><h3>Nos mandás tus productos</h3><p>Precios, sabores, fotos y logo. Si te faltan fotos, te decimos cuáles tomar y cómo.</p></div>
+      <div class="step"><div class="n">2</div><h3>La diseñamos con tu marca</h3><p>Con tus colores y tu estilo. La revisás en tu celular y ajustamos lo que querás antes de publicarla.</p></div>
+      <div class="step"><div class="n">3</div><h3>La publicamos</h3><p>Te damos el link para tu Instagram y un QR listo para imprimir. Si cambian tus precios o sabores, lo actualizamos.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{padding-block:84px;text-align:center}
+.cta p{color:var(--soft);max-width:30em;margin:16px auto 30px;font-size:18px}
+.cta .btn{min-width:260px}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--soft);font-size:14px}
+</style>
+<section class="wrap cta" id="tuyo">
+  <h2>¿Hacemos la tuya?</h2>
+  <p>Contanos de tu negocio y cuántos productos vendés. Te respondemos con una propuesta.</p>
+  <a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Pedir una propuesta por WhatsApp</a>
+</section>
+<footer>Hecho por Mafu Web · Páginas web para negocios · Fotos del demo: Pexels</footer>
+
+<script>
+{
+const NUMERO='50688943443'; // WhatsApp de Mafu Web
+const msg='¡Hola, Mafu Web! Vi el demo de Caja de Azúcar y me interesa una página para mi repostería.';
+document.getElementById('wa').href='https://wa.me/'+NUMERO+'?text='+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
