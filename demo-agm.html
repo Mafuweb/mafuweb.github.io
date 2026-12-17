@@ -306,7 +306,7 @@ $('groups').innerHTML=G.map(g=>`<div class="grp" id="${g.id}"><h3 class="gt">${g
 
 // pestaña activa según scroll
 const tabs=[...document.querySelectorAll('.tabs a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id));const a=tabs.find(t=>t.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id));const a=tabs.find(t=>t.classList.contains('on')),bar=$('tabs');if(a)bar.scrollTo({left:a.offsetLeft-18,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('.grp').forEach(g=>io.observe(g));
 
 // Pedido
