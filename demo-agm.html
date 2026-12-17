@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastelería AGM · Barva, Heredia</title>
+<meta name="claude:search" content="Demo de página web para Pastelería AGM en San Roque de Barva, Heredia: queques personalizados, cupcakes, mini tartas de frutas, bocadillos dulces y salados en cajita a escoger, mini sándwiches y pastel de yuca y pollo. El cliente arma su pedido y lo manda por WhatsApp. Hecho por Mafu Web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f2;--card:#fff;--cream:#f3ebdc;--cream2:#f8f2e7;--ink:#1d1814;--soft:#6e6357;--black:#141111;--gold:#c49a3c;--gold2:#e2c27a;--line:#e9dfcd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,6vw,46px)}
+img{height:auto}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:18px}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--black);color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:800;text-decoration:none;display:inline-grid;place-items:center}
+.btn.gold{background:var(--gold);color:#1a140c}
+.btn.alt{background:transparent;color:var(--black);border:2px solid var(--black)}
+.demo{font-size:13px;color:var(--soft)}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:var(--black);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.06em}
+.brand span{font-size:12px;color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.nav{display:flex;gap:20px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.cartbtn{margin-left:8px;display:flex;gap:8px;align-items:center}
+.badge{background:#fff;color:var(--black);border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+@media(max-width:760px){.nav{display:none}.cartbtn{margin-left:auto}.brand span{display:none}}
+
+/* Portada */
+.hero{padding:34px 0 46px;background:radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .emb{width:min(320px,80%);display:block;margin:0 0 10px -10px}
+.hero h1{font-size:clamp(40px,6.4vw,62px)}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:14px 0 22px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{background:var(--cream);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.hero .art{position:relative}
+.hero .art img{width:100%;display:block;border-radius:26px;box-shadow:0 20px 44px rgb(20 17 17 / .22);aspect-ratio:4/4.3;object-fit:cover;object-position:50% 50%}
+.hero .art .stamp{position:absolute;left:-14px;bottom:22px;background:var(--black);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 24px rgb(0 0 0 / .25)}
+.stamp b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold2)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.hero .emb{margin:0 auto 6px;width:min(260px,74%)}.hero .txt{text-align:center}.hero p{margin-inline:auto}.acts,.chips{justify-content:center}.hero .art .stamp{left:12px}}
+
+/* Catálogo */
+.cat{padding:52px 0}
+.cat .head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.cat .head p{margin:6px 0 0;color:var(--soft)}
+.tabs{position:sticky;top:62px;z-index:15;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:10px 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--card);min-height:44px;display:grid;place-items:center}
+.tabs a.on{background:var(--black);border-color:var(--black);color:#fff}
+.grp{padding-top:22px}
+.grp h3.gt{font-size:34px;margin-bottom:4px}
+.grp .gs{color:var(--soft);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{position:relative;aspect-ratio:5/4;background:var(--cream2);overflow:hidden}
+.prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(14 10 8 / .84),rgb(14 10 8 / .22) 40%,transparent 62%)}
+.prod .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:10px;padding:16px 18px}
+.prod .cap h3{flex:1;font-size:30px;color:#fff;text-shadow:0 2px 10px rgb(0 0 0 / .35)}
+.prod .cap .p{flex:none;color:var(--gold2);font-weight:800;font-size:19px;white-space:nowrap;text-align:right;text-shadow:0 2px 10px rgb(0 0 0 / .35)}
+.prod .cap .p s{display:block;color:#ddd;font-size:14px;font-weight:600}
+.tag{position:absolute;top:14px;left:14px;z-index:1;background:var(--gold);color:#1a140c;font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px}
+.prod .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .desc{color:var(--soft);font-size:15px;margin:0}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.prod .row small{color:var(--soft);font-weight:700;font-size:13px}
+@media(max-width:600px){.prod .pic{aspect-ratio:1/1}.prod .cap h3{font-size:32px}}
+
+/* Eventos */
+.events{background:var(--black);color:#f4ede2;padding:52px 0}
+.events .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.events h2{color:#fff}
+.events p{color:#cfc5b6;margin:12px 0 20px}
+.elist{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.elist li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3a332b;padding:10px 0}
+.elist b{color:var(--gold2);white-space:nowrap}
+@media(max-width:760px){.events .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Nosotros */
+.about{padding:56px 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
+.about img{width:100%;display:block;border-radius:50%}
+.about p{color:var(--soft);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.steps div{background:var(--cream2);border-radius:18px;padding:16px}
+.steps b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);line-height:1}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:240px;margin:0 auto}.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* Contacto */
+.contact{background:var(--cream);padding:52px 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.cbox{background:var(--card);border-radius:22px;padding:22px}
+.cbox h3{font-size:28px;margin-bottom:10px}
+.cbox p{margin:6px 0}
+.cbox a{color:var(--black);font-weight:800}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.soc span{border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--black);color:#cfc5b6;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold2);font-weight:800}
+
+/* Hojas */
+.shade{position:fixed;inset:0;background:rgb(14 10 8 / .5);z-index:40;display:none}
+.shade.on{display:block}
+.sheet{position:fixed;z-index:50;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 20px 24px;transition:transform .25s ease;box-shadow:0 -10px 40px rgb(0 0 0 / .2)}
+.sheet:not(.on){visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:22px}
+.sheet h3{font-size:30px;padding-right:50px}
+.sheet .sub{color:var(--soft);margin:4px 0 0}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sizes button{border:2px solid var(--line);background:transparent;border-radius:14px;padding:8px 14px;min-height:44px;font-weight:700}
+.sizes button.sel{border-color:var(--black);background:var(--cream2)}
+.left{font-weight:800;margin:6px 0 4px}
+.left.done{color:#2f7d4a}
+.fh{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;margin:14px 0 2px;color:var(--gold)}
+.fl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fl .nm{flex:1;font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px;font-weight:800;line-height:1}
+.step button:disabled{opacity:.35;cursor:default}
+.step span{width:26px;text-align:center;font-weight:800}
+.sheet .foot{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.sheet .foot .btn{flex:1}
+.link{background:none;border:0;color:var(--black);font-weight:800;text-decoration:underline;min-height:44px;padding:0 4px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.item .i2{flex:1}
+.item .fls{font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);padding:20px 0}
+.fld{display:grid;gap:4px;margin-top:12px}
+.fld label{font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--black);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+pre.msg{white-space:pre-wrap;background:var(--cream2);padding:12px;border-radius:12px;font:14px/1.45 Nunito,sans-serif;margin:12px 0 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><b>AGM</b><span>Pastelería &amp; Repostería</span></a>
+    <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#eventos">Eventos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+    <button class="btn gold cartbtn" id="openCart" aria-label="Abrir mi pedido">Mi pedido <span class="badge" id="badge">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="txt">
+      <img class="emb" src="agm-logo-t.png" alt="Logo de Pastelería AGM" width="820" height="490">
+      <h1>Panes y bocadillos para toda ocasión</h1>
+      <p>Queques personalizados, cupcakes, tartas y bocadillos hechos en San Roque de Barva. Armá tu pedido aquí y nos llega listo por WhatsApp.</p>
+      <div class="acts"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn alt" href="#queques">Encargar un queque</a></div>
+      <div class="chips"><span>🎂 Queques a tu gusto</span><span>🥐 Bocadillos desde ₡250</span><span>📍 Barva, Heredia</span></div>
+    </div>
+    <div class="art">
+      <img src="agm-queque-guitarra.jpg" alt="Queque personalizado decorado con una guitarra y notas musicales" width="1179" height="1100">
+      <div class="stamp"><b>Hecho con amor</b>Cada queque, a tu gusto</div>
+    </div>
+  </div>
+</section>
+
+<section class="cat" id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Nuestro catálogo</span><h2>Escogé y armá tu pedido</h2><p>Precios en colones. En los bocadillos escogés cada sabor.</p></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Categorías"></nav>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<section class="events" id="eventos">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Fiestas y eventos</span>
+      <h2>¿Tenés un cumpleaños, una reunión o un rezo?</h2>
+      <p>Te armamos la mesa completa: queque, bocadillos dulces y salados y comidas para compartir. Contanos cuántas personas son y te cotizamos.</p>
+      <a class="btn gold" id="evBtn" href="#">Cotizar mi evento por WhatsApp</a>
+    </div>
+    <ul class="elist">
+      <li><span>Queque personalizado, 12 porciones</span><b>₡17.500</b></li>
+      <li><span>Pastel de yuca y pollo, 12 porciones</span><b>₡19.000</b></li>
+      <li><span>Bocadillos dulces y salados</span><b>₡250 c/u</b></li>
+      <li><span>Mini sándwiches</span><b>₡300 c/u</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <img src="original-logo.jpg" alt="Pastelero de AGM con su filipina blanca" width="1254" height="1254" loading="lazy">
+    <div>
+      <span class="eyebrow">Sobre nosotros</span>
+      <h2>Pastelería AGM</h2>
+      <p>Somos una pastelería y panadería de San Roque de Barva. Hacemos cada queque, cada bocadillo y cada pan a mano, con recetas de casa y la decoración que vos querás para tu celebración.</p>
+      <div class="steps">
+        <div><b>1</b>Escogé tus productos en el catálogo.</div>
+        <div><b>2</b>Enviá el pedido por WhatsApp.</div>
+        <div><b>3</b>Te confirmamos el día y la hora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox">
+      <h3>Pedidos</h3>
+      <p>WhatsApp: <a href="https://wa.me/50672662648" target="_blank" rel="noopener">7266-2648</a></p>
+      <p>Te recomendamos encargar con anticipación, sobre todo los queques personalizados.</p>
+      <div class="soc"><span>Facebook · Pastelería AGM</span><span>Instagram · pastelería_AGM</span><span>TikTok · @agm939</span></div>
+    </div>
+    <div class="cbox">
+      <h3>Dónde estamos</h3>
+      <p><strong>San Roque de Barva, Heredia</strong></p>
+      <p><a href="https://maps.google.com/?q=San+Roque+de+Barva+Heredia" target="_blank" rel="noopener">Abrir en Google Maps →</a></p>
+      <p class="demo">En la página final va la ubicación exacta del local.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Pastelería AGM · Barva, Heredia</span>
+    <span>Demo hecho por <a href="https://mafuweb.github.io" target="_blank" rel="noopener">Mafu Web</a></span>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<div class="sheet" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="pickTitle"></h3>
+  <p class="sub" id="pickSub"></p>
+  <div class="sizes" id="sizes"></div>
+  <div class="left" id="left"></div>
+  <div id="flavors"></div>
+  <div id="cakeForm" hidden>
+    <div class="fld" id="sabWrap"><label for="sab">Sabor</label><select id="sab"><option>Vainilla</option><option>Chocolate</option><option>Otro (lo conversamos)</option></select></div>
+    <div class="fld"><label for="tem">Temática y colores</label><input id="tem" placeholder="Ej.: guitarra, tonos negro y dorado"></div>
+    <div class="fld"><label for="txt">Texto en el queque (opcional)</label><input id="txt" placeholder="Ej.: Feliz cumple, Andrés"></div>
+    <p class="demo">Si tenés una foto de referencia, mandala en el mismo chat de WhatsApp.</p>
+  </div>
+  <div class="foot"><button class="link" id="surprise">Surtido de la casa</button><button class="btn" id="addBtn">Agregar</button></div>
+</div>
+<div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h3 id="cartTitle">Mi pedido</h3>
+  <div id="items"></div>
+  <div id="orderForm">
+    <div class="total"><span>Total</span><span id="total">₡0</span></div>
+    <div class="fld"><label for="nm">Tu nombre</label><input id="nm" autocomplete="name"></div>
+    <div class="fld"><label for="dt">¿Para qué día?</label><input id="dt" type="date"></div>
+    <div class="fld"><label for="dl">Entrega</label><select id="dl"><option>Retiro en el local</option><option>Envío (a coordinar)</option></select></div>
+    <div class="fld"><label for="nt">Comentario (opcional)</label><textarea id="nt" rows="2" placeholder="Ej.: es para una fiesta de 20 personas"></textarea></div>
+    <div class="foot"><button class="btn" id="sendWa">Enviar pedido por WhatsApp</button></div>
+    <p class="demo">En este demo WhatsApp se abre para que escojás a quién mandarlo. En la página final el pedido le llega directo a AGM.</p>
+    <pre class="msg" id="msgPrev" hidden></pre>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const DUL=['Prusiano de merengue','Prusiano de dulce de leche','Pañuelo de crema pastelera','Pañuelo de dulce de leche','Costilla de guayaba','Costilla de piña','Empanada de piña','Empanada de coco','Pan de elote','Canastita de fresa','Canastita de melocotón'];
+const SAL=['Arrollado de pollo','Arrollado de carne','Empanada de pollo','Empanada de palmito','Lazo de jamón y queso','Enchilada de papa','Palito de queso','Palito de especias','Canastita de palmito'];
+const G=[
+ {id:'queques',name:'Queques personalizados',sub:'Decorados con la temática que querás. Encargalos con anticipación.',items:[
+  {id:'q12',type:'cake',name:'Queque personalizado',desc:'12 porciones, decorado a tu gusto: temática, colores y mensaje.',img:'agm-queque-guitarra.jpg',price:17500,was:19000,tag:'Promo',note:'12 porciones'},
+  {id:'qv',type:'cake',name:'Queque de vainilla decorado',desc:'Queque de vainilla con decoración especial para tu celebración.',img:'agm-queque-rosado.jpg',price:22000,fixedSab:'Vainilla',note:'Decoración especial'}]},
+ {id:'cupcakes',name:'Cupcakes y tartas',sub:'Para regalar, para la oficina o para la mesa de postres.',items:[
+  {id:'cup',type:'unit',name:'Cupcakes',desc:'Cupcakes decorados con crema y detalles de la temática.',img:'agm-cupcakes.jpg',price:650,note:'Precio por unidad'},
+  {id:'mcup',type:'unit',name:'Mini cupcakes',desc:'Rellenos de dulce de leche. Perfectos para fiestas.',img:'agm-minicupcakes.jpg',price:450,note:'Precio por unidad'},
+  {id:'tarta',type:'unit',name:'Mini tarta de frutas',desc:'Masa crujiente con crema pastelera, fresa, melocotón, uva y arándanos.',img:'agm-tarta-frutas.jpg',price:900,tag:'Favorita',note:'Precio por unidad'}]},
+ {id:'bocadillos',name:'Bocadillos',sub:'Armá tu cajita y escogé cuántos querés de cada sabor.',items:[
+  {id:'boc',type:'box',name:'Cajita de bocadillos',desc:'Dulces y salados de ₡250: prusianos, pañuelos, empanadas, arrollados, palitos de queso y más.',img:'agm-bocadillos-surtidos.jpg',sizes:[[4,1000],[8,2000],[12,3000]],groups:[['Dulces',DUL],['Salados',SAL]],unit:'bocadillos',tag:'Más pedido',note:'Cajitas de 4, 8 o 12'},
+  {id:'sand',type:'free',name:'Mini sándwiches',desc:'Pancito suave con butifarra, jamón, pollo o carne, lechuga y queso.',img:'agm-bocadillos.jpg',price:300,groups:[['Rellenos',['Butifarra','Jamón','Pollo','Carne']]],unit:'mini sándwiches',note:'₡300 cada uno'}]},
+ {id:'comidas',name:'Comidas para compartir',sub:'Ideales para reuniones y fiestas.',items:[
+  {id:'yuca',type:'unit',name:'Pastel de yuca y pollo',desc:'Gratinado con queso, en molde de 12 porciones.',img:'agm-pastel-yuca.jpg',price:19000,note:'12 porciones'}]}
+];
+const ALL=G.flatMap(g=>g.items);
+
+$('tabs').innerHTML=G.map((g,i)=>`<a href="#${g.id}" class="${i?'':'on'}">${g.name}</a>`).join('');
+const btnTxt={cake:'Encargar',unit:'Agregar',box:'Armar cajita',free:'Escoger'};
+$('groups').innerHTML=G.map(g=>`<div class="grp" id="${g.id}"><h3 class="gt">${g.name}</h3><p class="gs">${g.sub}</p><div class="grid">${g.items.map(p=>`<article class="prod"><div class="pic"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="cap"><h3>${p.name}</h3><span class="p">${p.was?`<s>${fmt(p.was)}</s>`:''}${p.sizes?'desde '+fmt(p.sizes[0][1]):fmt(p.price)}</span></div></div><div class="body"><p class="desc">${p.desc}</p><div class="row"><small>${p.note}</small><button class="btn" data-pick="${p.id}">${btnTxt[p.type]}</button></div></div></article>`).join('')}</div></div>`).join('');
+
+// pestaña activa según scroll
+const tabs=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id));const a=tabs.find(t=>t.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.grp').forEach(g=>io.observe(g));
+
+// Pedido
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('agm-pedido')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('agm-pedido',JSON.stringify(cart))}catch(e){};$('badge').textContent=cart.reduce((a,i)=>a+i.q,0)};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+const open=id=>{$('shade').classList.add('on');$(id).classList.add('on')};
+const close=()=>{$('shade').classList.remove('on');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))};
+
+let cur,size,counts;
+function pick(id){
+  const p=ALL.find(x=>x.id===id);
+  if(p.type==='unit'){add({key:p.id,name:p.name,price:p.price,det:''});return}
+  cur=p;counts={};size=p.sizes?p.sizes[1]||p.sizes[0]:null;
+  $('pickTitle').textContent=p.name;
+  $('pickSub').textContent=p.type==='cake'?`${p.note} · ${fmt(p.price)}`:p.type==='free'?`${fmt(p.price)} cada uno. Escogé cuántos querés de cada relleno.`:'₡250 cada bocadillo.';
+  $('cakeForm').hidden=p.type!=='cake';$('sabWrap').hidden=!!p.fixedSab;
+  if(p.type==='cake'){$('tem').value='';$('txt').value='';$('sab').selectedIndex=0}
+  $('surprise').hidden=p.type!=='box';
+  renderPick();open('pick');
+}
+function renderPick(){
+  const p=cur,used=Object.values(counts).reduce((a,b)=>a+b,0);
+  $('sizes').innerHTML=p.sizes?p.sizes.map((s,i)=>`<button data-size="${i}" class="${s===size?'sel':''}">Cajita de ${s[0]} · ${fmt(s[1])}</button>`).join(''):'';
+  $('flavors').innerHTML=p.groups?p.groups.map(([h,list])=>`<div class="fh">${h}</div>`+list.map(n=>`<div class="fl"><span class="nm">${n}</span><div class="step"><button data-m="${n}" aria-label="Quitar ${n}" ${counts[n]?'':'disabled'}>−</button><span>${counts[n]||0}</span><button data-p="${n}" aria-label="Agregar ${n}" ${size&&used>=size[0]?'disabled':''}>+</button></div></div>`).join('')).join(''):'';
+  let ok=true,label='Agregar · '+fmt(p.price||0);
+  if(p.type==='box'){const left=size[0]-used;ok=!left;$('left').textContent=left?`Escogé ${left} ${left===1?'bocadillo':'bocadillos'} más`:'¡Cajita completa!';$('left').classList.toggle('done',ok);label=ok?'Agregar · '+fmt(size[1]):'Faltan '+left}
+  else if(p.type==='free'){ok=used>0;$('left').textContent=used?`${used} ${used===1?'mini sándwich':'mini sándwiches'}`:'Escogé al menos uno';$('left').classList.toggle('done',ok);label=ok?'Agregar · '+fmt(used*p.price):'Agregar'}
+  else $('left').textContent='';
+  $('addBtn').disabled=!ok;$('addBtn').style.opacity=ok?1:.45;$('addBtn').textContent=label;
+}
+function add(it){
+  const ex=cart.find(i=>i.key===it.key);
+  if(ex)ex.q++;else cart.push({...it,q:1});
+  save();close();toast(it.name+' agregado a tu pedido');
+}
+function addCur(){
+  const p=cur,fl=Object.entries(counts).filter(([,n])=>n).map(([f,n])=>n+' '+f).join(', ');
+  if(p.type==='cake'){const sab=p.fixedSab||$('sab').value,tem=$('tem').value.trim(),tx=$('txt').value.trim();const det=[p.note,'Sabor: '+sab,tem&&'Temática: '+tem,tx&&'Texto: "'+tx+'"'].filter(Boolean).join(' · ');add({key:p.id+det,name:p.name,price:p.price,det})}
+  else if(p.type==='box')add({key:p.id+size[0]+fl,name:p.name+' de '+size[0],price:size[1],det:fl});
+  else{const n=Object.values(counts).reduce((a,b)=>a+b,0);add({key:p.id+fl,name:p.name+' ('+n+')',price:n*p.price,det:fl})}
+}
+function renderCart(){
+  const total=cart.reduce((a,i)=>a+i.price*i.q,0);
+  $('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="item"><div class="i2"><strong>${i.name}</strong>${i.det?`<div class="fls">${i.det}</div>`:''}<div>${fmt(i.price*i.q)}</div></div><div class="step"><button data-cm="${k}" aria-label="Quitar uno">−</button><span>${i.q}</span><button data-cp="${k}" aria-label="Agregar uno">+</button></div></div>`).join(''):'<p class="empty">Tu pedido está vacío. Escogé algo del catálogo.</p>';
+  $('orderForm').hidden=!cart.length;$('total').textContent=fmt(total);$('msgPrev').hidden=true;
+}
+function message(){
+  const total=cart.reduce((a,i)=>a+i.price*i.q,0);
+  let m='¡Hola, Pastelería AGM! Quiero hacer este pedido:\n\n';
+  cart.forEach(i=>{m+=`• ${i.q} × ${i.name} — ${fmt(i.price*i.q)}\n`;if(i.det)m+='   '+i.det+'\n'});
+  m+=`\nTotal: ${fmt(total)}\n`;
+  const nm=$('nm').value.trim(),dt=$('dt').value,nt=$('nt').value.trim();
+  if(nm)m+='Nombre: '+nm+'\n';
+  if(dt){const [y,mo,d]=dt.split('-');m+='Para el: '+new Date(y,mo-1,d).toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'})+'\n'}
+  m+='Entrega: '+$('dl').value+'\n';
+  if(nt)m+='Comentario: '+nt+'\n';
+  return m;
+}
+const go=m=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const tm=new Date();tm.setDate(tm.getDate()+1);
+$('dt').min=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#evBtn')){e.preventDefault();go('¡Hola, Pastelería AGM! Quiero cotizar un evento.\nTipo de evento: \nCantidad de personas: \nFecha: ');return}
+  const b=e.target.closest('button,#shade');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='shade'||'close' in d)close();
+  else if(d.pick)pick(d.pick);
+  else if(d.size){size=cur.sizes[+d.size];let u=0;for(const k in counts){if(u+counts[k]>size[0])counts[k]=Math.max(0,size[0]-u);if(!counts[k])delete counts[k];else u+=counts[k]}renderPick()}
+  else if(d.p){counts[d.p]=(counts[d.p]||0)+1;renderPick()}
+  else if(d.m){counts[d.m]--;if(!counts[d.m])delete counts[d.m];renderPick()}
+  else if(b.id==='surprise'){counts={};const mix=[...DUL.slice(0,6),...SAL.slice(0,6)];for(let i=0;i<size[0];i++){const n=mix[(i*5)%mix.length];counts[n]=(counts[n]||0)+1}renderPick()}
+  else if(b.id==='addBtn')addCur();
+  else if(b.id==='openCart'){renderCart();open('cart')}
+  else if(d.cp){cart[+d.cp].q++;save();renderCart()}
+  else if(d.cm){const i=cart[+d.cm];i.q--;if(!i.q)cart.splice(+d.cm,1);save();renderCart()}
+  else if(b.id==='sendWa'){const m=message();$('msgPrev').textContent=m;$('msgPrev').hidden=false;go(m)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+save();
+}
+</script>
+</body>
+</html>
